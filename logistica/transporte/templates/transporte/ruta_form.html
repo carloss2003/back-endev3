@@ -1,0 +1,19 @@
+{% extends 'transporte/base.html' %}
+
+{% block title %}{% if object %}Editar Ruta{% else %}Crear Nueva Ruta{% endif %} - Logística Global{% endblock %}
+
+{% block content %}
+    <h1>{% if object %}Editar Ruta{% else %}Crear Nueva Ruta{% endif %}</h1>
+    <hr>
+    <form method="post">
+        {% csrf_token %}
+        
+        <!-- Renderiza el formulario de Django -->
+        {{ form.as_p }}
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success">Guardar Cambios</button>
+            <a href="{% url 'ruta_list' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'transporte/base.html' %}
+
+{% block title %}Confirmar Eliminación de Piloto - Logística Global{% endblock %}
+
+{% block content %}
+    <h1>¿Estás seguro?</h1>
+    <p>Estás a punto de eliminar permanentemente al siguiente piloto:</p>
+    
+    <div class="alert alert-danger">
+        <strong>{{ object.nombre }} (RUT: {{ object.rut }})</strong>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <p>Esta acción no se puede deshacer.</p>
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a href="{% url 'piloto_list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

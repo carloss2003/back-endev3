@@ -1,0 +1,84 @@
+{% extends 'transporte/base.html' %}
+
+{% block title %}Dashboard - Logística Global{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Bienvenido al Panel de Gestión</h1>
+        <p class="col-md-8 fs-4">Aquí puedes ver un resumen de tus datos y acceder rápidamente a la gestión de cada entidad.</p>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Rutas</h5>
+                <p class="card-text display-6">{{ ruta_count }}</p>
+                <a href="{% url 'ruta_list' %}" class="btn btn-primary">Gestionar Rutas</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Vehículos</h5>
+                <p class="card-text display-6">{{ vehiculo_count }}</p>
+                <a href="{% url 'vehiculo_list' %}" class="btn btn-primary">Gestionar Vehículos</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Aeronaves</h5>
+                <p class="card-text display-6">{{ aeronave_count }}</p>
+                <a href="{% url 'aeronave_list' %}" class="btn btn-primary">Gestionar Aeronaves</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Conductores</h5>
+                <p class="card-text display-6">{{ conductor_count }}</p>
+                <a href="{% url 'conductor_list' %}" class="btn btn-primary">Gestionar Conductores</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Pilotos</h5>
+                <p class="card-text display-6">{{ piloto_count }}</p>
+                <a href="{% url 'piloto_list' %}" class="btn btn-primary">Gestionar Pilotos</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Despachos</h5>
+                <p class="card-text display-6">{{ despacho_count }}</p>
+                <a href="{% url 'despacho_list' %}" class="btn btn-primary">Gestionar Despachos</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Endpoints de la API</h2>
+        <p>Los siguientes endpoints están disponibles bajo el prefijo <code>/api/</code>. Se requiere autenticación por token.</p>
+        <ul class="list-group">
+            <li class="list-group-item"><a href="/api/rutas/">/api/rutas/</a></li>
+            <li class="list-group-item"><a href="/api/vehiculos/">/api/vehiculos/</a></li>
+            <li class="list-group-item"><a href="/api/aeronaves/">/api/aeronaves/</a></li>
+            <li class="list-group-item"><a href="/api/conductores/">/api/conductores/</a></li>
+            <li class="list-group-item"><a href="/api/pilotos/">/api/pilotos/</a></li>
+            <li class="list-group-item"><a href="/api/despachos/">/api/despachos/</a></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

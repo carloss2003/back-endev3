@@ -1,0 +1,21 @@
+{% extends 'transporte/base.html' %}
+
+{% block title %}{% if object %}Editar Despacho{% else %}Registrar Nuevo Despacho{% endif %} - Logística Global{% endblock %}
+
+{% block content %}
+    <h1>{% if object %}Editar Despacho{% else %}Registrar Nuevo Despacho{% endif %}</h1>
+    <hr>
+    <p class="text-muted">
+        El formulario mostrará las opciones de Vehículo/Conductor o Aeronave/Piloto según el tipo de transporte de la Ruta que selecciones.
+    </p>
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a href="{% url 'despacho_list' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+{% endblock %}
